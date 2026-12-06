@@ -1,12 +1,132 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-kit-id="bitsmith"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#D97757">
-<title>Bitsmith — Understand and edit firmware images</title><meta name="description" content="A local workbench for Intel HEX, Motorola S-record and BIN files: inspect records, edit memory images and recalculate checksums safely."><link rel="canonical" href="https://bitsmith.jrtx.site/"><meta property="og:type" content="website"><meta property="og:title" content="Bitsmith"><meta property="og:description" content="A local workbench for Intel HEX, Motorola S-record and BIN files: inspect records, edit memory images and recalculate checksums safely.">
+<title>Bitsmith — 固件镜像工作台</title><meta name="description" content="A local workbench for Intel HEX, Motorola S-record and BIN files: inspect records, edit memory images and recalculate checksums locally."><link rel="canonical" href="https://bitsmith.jrtx.site/"><meta property="og:type" content="website"><meta property="og:title" content="Bitsmith"><meta property="og:description" content="A local workbench for Intel HEX, Motorola S-record and BIN files: inspect records, edit memory images and recalculate checksums locally.">
 <link rel="stylesheet" href="family.css"><link rel="stylesheet" href="site.css">
-<style>body{min-height:100vh}.product-inner{max-width:920px;margin:auto;padding:0 24px}.product-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--kit-border, #ddd)}.product-nav a{text-decoration:none}.product-nav strong{font-size:1.12rem}.langs{display:flex;gap:7px}.langs button{border:1px solid var(--kit-border,#aaa);color:inherit;background:transparent;border-radius:8px;padding:7px 11px;cursor:pointer}.langs button[aria-pressed="true"]{background:var(--kit-accent,#d97757);color:white;border-color:transparent}.language-panel{padding:clamp(48px,8vw,100px) 0 80px}.language-panel[hidden]{display:none}.eyebrow{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--kit-accent,#c46045);font-weight:600}.language-panel h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.1;max-width:18ch;margin:16px 0 28px}.lead{font-size:clamp(1.07rem,2vw,1.35rem);line-height:1.7;max-width:68ch}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 24px}.actions a{border:1px solid var(--kit-border,#aaa);border-radius:12px;padding:12px 19px;text-decoration:none}.actions .primary{background:var(--kit-accent,#d97757);border-color:transparent;color:#fff}.status{font-size:.91rem;display:inline-block;border:1px solid var(--kit-border,#aaa);border-radius:20px;padding:8px 15px;margin:4px 0 42px}.language-panel h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:28px 0 14px}.language-panel ul{padding-left:24px;line-height:1.85;max-width:68ch}.notice{max-width:68ch;margin:32px 0;border-left:3px solid var(--kit-accent,#d97757);padding:12px 20px;line-height:1.7;background:rgba(128,128,128,.06)}.product-footer{border-top:1px solid var(--kit-border,#ddd);padding:24px 0 50px;font-size:.9rem}a:focus-visible,button:focus-visible{outline:3px solid var(--kit-accent,#d97757);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}</style>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("turlamai-theme")|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
-</head><body><div class="product-inner"><header class="product-nav"><a href="https://jrtx.site/"><strong>TurLamAI</strong></a><nav class="langs" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">简体中文</button><button type="button" data-lang="en" aria-pressed="false">English</button></nav></header><main>
-<section class="language-panel" data-language="zh"><p class="eyebrow">独立开发 · 本地优先 · 开发预览</p><h1>看懂、检查并编辑固件镜像</h1><p class="lead">Intel HEX、Motorola S-record 与 BIN 的本地工作台。面向刷写与 Bootloader 开发：解释记录、规范化地址数据，并在编辑后重新计算校验。</p><div class="actions"><a class="primary" href="https://github.com/turlamai/bitsmith">查看源码与进展</a><a class="secondary" href="https://jrtx.site/">返回产品目录</a></div><div class="status" role="status">原型开发阶段 · 暂无可验证的正式安装包</div><h2>这个产品想解决什么</h2><ul><li>把 HEX / S19 / BIN 当作地址映像，而不是原始文本来编辑。</li><li>检查记录结构与校验，编辑后重新计算对应格式。</li><li>计划支持填充、地址偏移、裁剪、合并、转换与 CRC；尚未全部交付。</li></ul><p class="notice">Bitsmith 仍处早期原型，功能以仓库中的实际代码为准。没有收费版、购买入口或试用门禁。</p><h2>文档与反馈</h2><p><a href="https://github.com/turlamai/bitsmith/blob/main/README.zh-CN.md">阅读 README</a> · <a href="https://github.com/turlamai/bitsmith/issues">提交问题与反馈</a></p></section>
-<section class="language-panel" data-language="en"><p class="eyebrow">Independent · Local-first · Development preview</p><h1>Understand and edit firmware images</h1><p class="lead">A local workbench for Intel HEX, Motorola S-record and BIN files: inspect records, edit memory images and recalculate checksums safely.</p><div class="actions"><a class="primary" href="https://github.com/turlamai/bitsmith">Source and development status</a><a class="secondary" href="https://jrtx.site/">Back to product catalog</a></div><div class="status" role="status">Prototype stage · no verified production installer</div><h2>What this product aims to solve</h2><ul><li>Work with address-mapped images rather than raw ASCII records.</li><li>Inspect record structures and checksums, recalculating on writes.</li><li>Fill, offset, crop, merge, conversion and CRC are planned; not all are delivered.</li></ul><p class="notice">Bitsmith is an early prototype. The repository is the source of truth; there is no paid tier, checkout or license gate.</p><h2>Documentation and feedback</h2><p><a href="https://github.com/turlamai/bitsmith/blob/main/README.md">Read the README</a> · <a href="https://github.com/turlamai/bitsmith/issues">Report issues and feedback</a></p></section>
-</main><footer class="product-footer">© 2026 TurLamAI · Bitsmith · <a href="https://github.com/turlamai/bitsmith">GitHub</a></footer></div>
-<script>(function(){function apply(lang){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-language]").forEach(x=>x.hidden=x.dataset.language!==lang);document.querySelectorAll("button[data-lang]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.lang===lang)));try{localStorage.setItem("turlamai-product-lang",lang)}catch(e){}}document.querySelectorAll("button[data-lang]").forEach(b=>b.addEventListener("click",()=>apply(b.dataset.lang)));let initial="zh";try{initial=localStorage.getItem("turlamai-product-lang")||(navigator.language.toLowerCase().startsWith("zh")?"zh":"en")}catch(e){}apply(initial==="en"?"en":"zh")})();</script>
+<script>(function(){var t;try{t=localStorage.getItem('bitsmith-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<script src="family.js" defer></script>
+</head><body>
+    <header class="kit-nav">
+        <div class="kit-container kit-nav-inner">
+            <a class="kit-brand" href="/">
+                <svg class="kit-brand-mark" viewBox="0 0 24 24" fill="var(--kit-accent)"><rect width="24" height="24" rx="6" /></svg>
+                <span data-i18n="nav.brand">Bitsmith</span>
+            </a>
+            <nav class="kit-nav-links">
+                <a href="#features" data-i18n="nav.features">使用场景</a>
+                <a href="#qualification" data-i18n="nav.platforms">平台</a>
+                <a href="#start" data-i18n="nav.start">开始使用</a>
+                <a href="https://github.com/turlamai/bitsmith" data-i18n="nav.github">GitHub</a>
+            </nav>
+            <div class="kit-nav-actions">
+                <div class="kit-lang">
+                    <button class="kit-lang-btn" type="button" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2" /><path d="M1.8 8h12.4M8 1.8c-4.6 4-4.6 8.4 0 12.4 4.6-4 4.6-8.4 0-12.4z" /></svg>
+                        <span class="kit-lang-current">简体中文</span>
+                    </button>
+                    <ul class="kit-lang-menu">
+                        <li><button type="button" data-kit-lang="zh">简体中文</button></li>
+                        <li><button type="button" data-kit-lang="en">English</button></li>
+                    </ul>
+                </div>
+                <button class="kit-icon-btn kit-theme-toggle" type="button" aria-pressed="false" aria-label="Theme">
+                    <svg class="kit-icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="4" /><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16" /></svg>
+                    <svg class="kit-icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" /></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <style>
+        /* icon visibility per theme (site.css may override) */
+        html[data-theme="light"] .kit-icon-moon { display: none; }
+        html[data-theme="dark"] .kit-icon-sun { display: none; }
+    </style>
+
+
+<main>
+<section class="kit-hero"><div class="kit-container"><span class="kit-eyebrow" data-i18n="hero.eyebrow">固件镜像工作台 · Intel HEX / S19 / BIN</span><h1 data-i18n="hero.title">看懂固件镜像，再动每一个字节。</h1><p class="kit-lead" data-i18n="hero.lead">按地址检查记录、空洞与重叠，理解校验计算，执行语义编辑与格式转换。所有核心处理在本地完成，不需要把固件交给在线转换服务。</p><p class="kit-hero-meta" data-i18n="hero.status">免费开发预览 · v0.1.0 已发布预览附件 · 跨平台实机安装资格尚未完成</p><div class="kit-btn-row"><a class="kit-btn kit-btn--primary" href="https://github.com/turlamai/bitsmith/releases" data-i18n="hero.cta">查看预览发行版</a><a class="kit-btn kit-btn--secondary" href="#start" data-i18n="hero.guide">阅读使用说明</a></div></div></section>
+<section class="kit-section kit-section--alt" id="features"><div class="kit-container kit-story"><div><span class="kit-kicker" data-i18n="story.kicker">典型工作流</span><h2 class="kit-h2" data-i18n="story.title">从文本记录到地址映像。</h2><p class="kit-lead" data-i18n="story.lead">保留源文件，先理解地址和校验，再预览变更，最后另存并独立验证目标内存范围。</p></div><figure class="kit-showcase"><div class="kit-showcase-media"><dl class="kit-facts"><div><dt data-i18n="story.before">输入 · 记录 / 地址</dt><dd data-i18n="story.record">解析 Intel HEX / S-record / BIN</dd><dd data-i18n="story.inspect">检查地址范围、空洞与重叠</dd></div><div><dt data-i18n="story.after">输出 · 地址映像 / 校验</dt><dd data-i18n="story.edit">编辑、填充、裁剪、合并或转换</dd><dd data-i18n="story.verify">重新计算记录校验及指定范围 CRC</dd></div></dl></div><figcaption data-i18n="story.caption">概念工作流程，非实际软件截图；不代表任意固件或目标 ECU 的验证结果。</figcaption></figure></div></section>
+<section class="kit-section" id="qualification"><div class="kit-container"><h2 class="kit-h2" data-i18n="qual.title">发行与验证边界</h2><dl class="kit-facts"><div><dt data-i18n="qual.release">发行证据</dt><dd data-i18n="qual.release.body">v0.1.0 发布了 macOS arm64/x64、Windows x64、Linux arm64/x64 预览附件；发行说明记录 macOS arm64 DMG 启动冒烟，Windows 与 Linux 实机安装验收仍待完成。</dd></div><div><dt data-i18n="qual.safety">生产使用</dt><dd data-i18n="qual.safety.body">保留原始镜像；对编辑结果进行独立格式、校验及目标内存映射验证。不要把开发预览当作经过生产刷写认证的工具。</dd></div><div><dt data-i18n="qual.trust">下载与更新</dt><dd data-i18n="qual.trust.body">核对发行说明及 SHA256SUMS；预览 macOS 包为临时签名而非公证。应用只提示更新，需手动下载安装。</dd></div></dl></div></section>
+<section class="kit-section kit-section--alt" id="start"><div class="kit-container"><h2 class="kit-h2" data-i18n="start.title">先用一份合成镜像试试看。</h2><p class="kit-lead" data-i18n="start.body">从小型测试文件开始，检查记录、执行可逆编辑、另存结果，并通过独立工具核验。报告问题时只提交合成样本。</p><div class="kit-btn-row"><a class="kit-btn kit-btn--secondary" href="https://github.com/turlamai/bitsmith/blob/main/README.zh-CN.md">简体中文 README</a><a class="kit-btn kit-btn--secondary" href="https://github.com/turlamai/bitsmith/blob/main/README.md">English README</a><a class="kit-btn kit-btn--secondary" href="https://github.com/turlamai/bitsmith/issues" data-i18n="start.feedback">提交问题</a></div></div></section>
+</main><footer class="kit-footer"><div class="kit-container"><p>© 2026 TurLamAI · Bitsmith · <a href="https://github.com/turlamai/bitsmith">GitHub</a> · <a href="https://jrtx.site/" data-i18n="footer.family">全部作品</a> · <span class="kit-mono">site-kit v1.1.0</span></p></div></footer>
+<script type="application/json" id="kit-i18n">{
+  "zh": {
+    "nav.brand": "Bitsmith",
+    "nav.features": "工作流程",
+    "nav.platforms": "验证边界",
+    "nav.start": "开始使用",
+    "nav.github": "GitHub",
+    "hero.eyebrow": "固件镜像工作台 · Intel HEX / S19 / BIN",
+    "hero.title": "看懂固件镜像，再动每一个字节。",
+    "hero.lead": "按地址检查记录、空洞与重叠，理解校验计算，执行语义编辑与格式转换。所有核心处理在本地完成，不需要把固件交给在线转换服务。",
+    "hero.status": "免费开发预览 · v0.1.0 已发布预览附件 · 跨平台实机安装资格尚未完成",
+    "hero.cta": "查看预览发行版",
+    "hero.guide": "阅读使用说明",
+    "story.kicker": "典型工作流",
+    "story.title": "从文本记录到地址映像。",
+    "story.lead": "保留源文件，先理解地址和校验，再预览变更，最后另存并独立验证目标内存范围。",
+    "story.before": "输入 · 记录 / 地址",
+    "story.after": "输出 · 地址映像 / 校验",
+    "story.record": "解析 Intel HEX / S-record / BIN",
+    "story.inspect": "检查地址范围、空洞与重叠",
+    "story.edit": "编辑、填充、裁剪、合并或转换",
+    "story.verify": "重新计算记录校验及指定范围 CRC",
+    "story.caption": "概念工作流程，非实际软件截图；不代表任意固件或目标 ECU 的验证结果。",
+    "qual.title": "发行与验证边界",
+    "qual.release": "发行证据",
+    "qual.release.body": "v0.1.0 发布了 macOS arm64/x64、Windows x64、Linux arm64/x64 预览附件；发行说明记录 macOS arm64 DMG 启动冒烟，Windows 与 Linux 实机安装验收仍待完成。",
+    "qual.safety": "生产使用",
+    "qual.safety.body": "保留原始镜像；对编辑结果进行独立格式、校验及目标内存映射验证。不要把开发预览当作经过生产刷写认证的工具。",
+    "qual.trust": "下载与更新",
+    "qual.trust.body": "核对发行说明及 SHA256SUMS；预览 macOS 包为临时签名而非公证。应用只提示更新，需手动下载安装。",
+    "start.title": "先用一份合成镜像试试看。",
+    "start.body": "从小型测试文件开始，检查记录、执行可逆编辑、另存结果，并通过独立工具核验。报告问题时只提交合成样本。",
+    "start.feedback": "提交问题",
+    "footer.family": "全部作品"
+  },
+  "en": {
+    "nav.brand": "Bitsmith",
+    "nav.features": "Workflow",
+    "nav.platforms": "Qualification",
+    "nav.start": "Get started",
+    "nav.github": "GitHub",
+    "hero.eyebrow": "Firmware image workbench · Intel HEX / S19 / BIN",
+    "hero.title": "Understand firmware images before changing a byte.",
+    "hero.lead": "Inspect records, address ranges, holes and overlaps; understand checksums, edit semantically and convert formats. Core processing stays local, without sending firmware to online converters.",
+    "hero.status": "Free development preview · v0.1.0 preview assets published · Cross-platform installation qualification incomplete",
+    "hero.cta": "View preview releases",
+    "hero.guide": "Read the guide",
+    "story.kicker": "Typical workflow",
+    "story.title": "From text records to an address image.",
+    "story.lead": "Keep the source, understand addresses and checksums, preview changes, then save separately and independently validate the target memory ranges.",
+    "story.before": "Input · records / addresses",
+    "story.after": "Output · address image / checksums",
+    "story.record": "Parse Intel HEX / S-record / BIN",
+    "story.inspect": "Inspect ranges, holes and overlaps",
+    "story.edit": "Edit, fill, crop, merge or convert",
+    "story.verify": "Recalculate record checksums and range CRC",
+    "story.caption": "Conceptual workflow, not an application screenshot; not qualification of arbitrary firmware or target ECUs.",
+    "qual.title": "Release and qualification boundaries",
+    "qual.release": "Release evidence",
+    "qual.release.body": "v0.1.0 publishes preview assets for macOS arm64/x64, Windows x64 and Linux arm64/x64. Release notes record a macOS arm64 DMG launch smoke; real-machine Windows and Linux installation qualification remains pending.",
+    "qual.safety": "Production use",
+    "qual.safety.body": "Keep original images. Independently validate format, checksums and target memory mapping after edits. Do not treat the development preview as production-flashing qualification.",
+    "qual.trust": "Downloads and updates",
+    "qual.trust.body": "Check release notes and SHA256SUMS. Preview macOS packages are ad-hoc signed, not notarized. Updates are notify-only and require manual installation.",
+    "start.title": "Start with a synthetic image.",
+    "start.body": "Use a small test file, inspect records, make reversible edits, save separately and verify with independent tools. Report issues using synthetic samples only.",
+    "start.feedback": "Report an issue",
+    "footer.family": "All projects"
+  },
+  "__meta__": {
+    "zh": {
+      "title": "Bitsmith — 固件镜像工作台",
+      "description": "在本地检查 Intel HEX、Motorola S-record 与 BIN 固件镜像，进行语义编辑与校验计算。"
+    },
+    "en": {
+      "title": "Bitsmith — Firmware image workbench",
+      "description": "Inspect Intel HEX, Motorola S-record and BIN firmware images locally, edit semantically and calculate checksums."
+    }
+  }
+}</script>
 </body></html>
